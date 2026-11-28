@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#115e59">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>QRis — QR dengan nominal</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/vendor/qrcode.js"></script><script defer src="assets/vendor/jsQR.js"></script>
+<script defer src="assets/qris.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./"><img class="brand-logo" src="assets/qris-logo.svg" alt="QRIS - QR Code Standar Pembayaran Nasional" width="384" height="62"><span class="brand-tag">DINAMIS</span></a><span class="local-badge"><i></i> Diproses di perangkat Anda</span><button class="text-button" id="admin-button">Admin</button><button class="text-button" id="help-button">Panduan <span>↗</span></button></header>
+<main>
+<div class="heading"><div><p class="eyebrow">RUANG KASIR</p><h1>Satu QR, nominal yang pas.</h1><p>Siapkan pembayaran dari QRIS merchant Anda, dalam hitungan detik.</p></div><span class="date-chip" id="today"></span></div>
+<div class="workspace">
+<section class="composer">
+<div class="section-heading"><span class="step">01</span><h2>Pilih QRIS merchant</h2><button id="add-merchant" class="text-button">＋ Tambah</button></div>
+<div id="merchant-empty" class="empty-merchant"><span class="empty-icon">▦</span><h3>Mulai dari QRIS Anda</h3><p>Unggah gambar, pindai kamera, atau tempel kode QRIS yang sudah terdaftar.</p><button id="start-add" class="button secondary">Tambahkan QRIS <span>＋</span></button></div>
+<div id="merchant-panel" hidden><label class="sr-only" for="merchant-select">Merchant tersimpan</label><select id="merchant-select"></select><div class="merchant-card"><span class="shop-icon">▤</span><div><h3 id="merchant-name"></h3><p id="merchant-city"></p><p class="mono" id="merchant-nmid"></p></div><span class="verified">✓ Format valid</span></div><div class="merchant-tools"><span>Tersimpan di server</span><button class="text-button danger" id="delete-merchant" hidden>Hapus</button></div></div>
+<div class="divider"></div>
+<form id="generate-form" novalidate><div class="section-heading"><span class="step">02</span><h2>Masukkan nominal</h2></div><label for="amount">Nominal pembayaran</label><div class="amount-field"><span>Rp</span><input id="amount" inputmode="numeric" autocomplete="off" placeholder="0" maxlength="12" aria-describedby="amount-hint"></div><p id="amount-hint" class="hint">Minimal Rp 1.000 · Maksimal Rp10.000.000</p>
+<div class="quick-amounts"><button type="button" data-amount="10000">10.000</button><button type="button" data-amount="60000">60.000</button><button type="button" data-amount="70000">70.000</button><button type="button" data-amount="75000">75.000</button><button type="button" data-amount="85000">85.000</button></div>
+<button class="button primary generate" type="submit" id="generate-button">Generate QRIS <span>→</span></button>
+<p class="privacy-note">⌁ Identitas merchant dipertahankan dari QRIS sumber.</p></form>
+</section>
+<section class="preview-panel" aria-label="Pratinjau QRIS">
+<div class="preview-top"><span>PRATINJAU PEMBAYARAN</span><span id="preview-status">Belum dibuat</span></div>
+<div id="preview-empty" class="preview-empty"><div class="qr-placeholder"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 36V10h26M64 10h26v26M90 64v26H64M36 90H10V64"/><rect x="23" y="23" width="16" height="16"/><rect x="61" y="23" width="16" height="16"/><rect x="23" y="61" width="16" height="16"/><path d="M61 61h8v8h8v8H61z"/></svg></div><h3>QR pembayaran Anda<br>akan muncul di sini</h3><p>Pilih merchant dan masukkan nominal,<br>lalu klik Generate QRIS.</p><span class="preview-caption">SIAP DIPINDAI · SIAP DIUNDUH</span></div>
+<div id="result" hidden><article id="payment-card"><div class="receipt-brand"><img id="receipt-logo" src="assets/qris-logo.svg" alt="QRIS - QR Code Standar Pembayaran Nasional" width="384" height="62"><img id="gpn-logo" src="assets/gpn-logo.svg" alt="GPN - Gerbang Pembayaran Nasional" width="47" height="60"></div><h3 id="result-name"></h3><p id="result-nmid" class="mono"></p><canvas id="qr-canvas" aria-label="Kode QRIS pembayaran"></canvas><p class="pay-label">TOTAL PEMBAYARAN</p><strong id="result-amount"></strong><p class="scan-caption">Pindai dengan aplikasi pembayaran Anda</p><div class="receipt-footer">Periksa nama merchant dan nominal sebelum membayar.</div></article><div class="result-actions"><button class="button primary" id="download">↓ Unduh PNG</button><button class="button secondary" id="print">Cetak</button></div><details class="payload-details"><summary>Lihat kode QRIS</summary><textarea id="result-payload" readonly aria-label="Payload hasil"></textarea><button id="copy-payload" class="text-button">Salin kode</button></details></div>
+</section>
+</div>
+<div class="info-strip"><span class="info-icon">i</span><p><strong>QR dibuat, pembayaran tetap diperiksa.</strong> Aplikasi ini tidak menerima notifikasi pembayaran. Periksa dana masuk di aplikasi merchant/bank. Konfirmasikan penggunaan QR hasil konversi dengan PJSP Anda.</p></div>
+<section class="history-section"><div class="section-heading"><h2>QR yang baru dibuat</h2><span class="small-tag">Bukan riwayat pembayaran</span><button id="clear-history" class="text-button">Bersihkan</button></div><div id="history-list"></div></section>
+<footer><span class="footer-brand"><img src="assets/qris-logo.svg" alt="QRIS" width="384" height="62"><span>Praktis untuk setiap nominal.</span></span><span>Data tersimpan lokal di browser ini.</span></footer>
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="import-dialog"><div class="dialog-heading"><div><p class="eyebrow">QRIS SUMBER</p><h2>Tambahkan merchant</h2></div><button class="close-button" id="close-import" aria-label="Tutup">×</button></div>
+<p class="dialog-intro">Gunakan QRIS statis asli yang diterbitkan bank atau PJSP Anda.</p>
+<div class="import-tabs"><button type="button" class="active" data-tab="image" aria-pressed="true">Unggah gambar</button><button type="button" data-tab="camera" aria-pressed="false">Kamera</button><button type="button" data-tab="text" aria-pressed="false">Tempel kode</button></div>
+<div id="tab-image"><label class="upload-zone" id="drop-zone" for="image-input"><span>↥</span><strong>Pilih atau tarik gambar QRIS</strong><small>PNG, JPG, WEBP · Maksimal 15 MB</small></label><input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only"></div>
+<div id="tab-camera" hidden><video id="camera-video" playsinline muted></video><p class="hint">Kamera membutuhkan HTTPS atau localhost dan izin akses kamera.</p><button id="start-camera" class="button secondary">Nyalakan kamera</button><button id="stop-camera" class="text-button">Hentikan</button></div>
+<div id="tab-text" hidden><label for="source-payload">Kode QRIS statis</label><textarea id="source-payload" placeholder="000201010211..." spellcheck="false" maxlength="4096"></textarea><button id="validate-text" class="button secondary">Periksa kode</button></div>
+<p id="import-message" role="status" aria-live="polite"></p><div id="candidate" hidden><span class="verified">✓ Struktur dan checksum valid</span><h3 id="candidate-name"></h3><p id="candidate-meta"></p><p class="hint">Pastikan nama dan NMID di atas milik merchant Anda. Validasi ini tidak memeriksa status pendaftaran ke bank.</p><button id="save-merchant" class="button primary">Simpan merchant</button></div>
+<div class="import-bottom"><button id="use-example" class="text-button">Gunakan contoh A M David</button></div>
+</dialog>
+<dialog id="admin-dialog"><div class="dialog-heading"><div><p class="eyebrow">PENGELOLAAN MERCHANT</p><h2>Akses admin</h2></div><button class="close-button" id="close-admin" aria-label="Tutup">x</button></div><p id="admin-status" class="dialog-intro">Memeriksa sesi admin…</p><form id="admin-login"><label for="admin-password">Kata sandi admin</label><input id="admin-password" type="password" autocomplete="current-password" required><button class="button primary" type="submit">Masuk</button><p id="admin-message" role="status"></p></form><button id="admin-logout" class="button secondary" hidden>Keluar dari admin</button></dialog>
+<dialog id="help-dialog"><div class="dialog-heading"><h2>Cara menggunakan QRis</h2><button id="close-help" class="close-button" aria-label="Tutup">×</button></div><ol class="help-list"><li>Tambahkan QRIS statis melalui gambar, kamera, atau teks.</li><li>Periksa nama merchant dan NMID, lalu simpan.</li><li>Isi nominal minimal Rp 1.000 dan klik <strong>Generate QRIS</strong>.</li><li>Pindai QR hasil dengan aplikasi pembayaran. Periksa nama dan nominal sebelum konfirmasi.</li><li>Pastikan pembayaran masuk melalui aplikasi merchant/bank Anda.</li></ol><p>Daftar merchant tersimpan di server dan dikelola admin. Riwayat 20 QR terakhir tersimpan hanya di browser ini. Menghapus data browser dapat menghapus riwayat tersebut.</p><p>QR hasil tidak memiliki kedaluwarsa otomatis atau jaminan sekali pakai. Penerimaan QR bergantung pada bank/PJSP; format yang valid bukan bukti persetujuan layanan.</p><a href="https://www.bi.go.id/id/fungsi-utama/sistem-pembayaran/ritel/kanal-layanan/qris/default.aspx" target="_blank" rel="noopener">Informasi QRIS dari Bank Indonesia ↗</a></dialog>
+</body></html>

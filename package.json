@@ -1,0 +1,13 @@
+{
+  "name": "qris-dinamis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generator nominal QRIS lokal",
+  "scripts": {
+    "test": "node --test tests/qris.test.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

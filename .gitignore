@@ -3,3 +3,9 @@
 
 # Ada Library Information
 *.ali
+
+node_modules/
+tests/artifacts/
+
+/storage/admin.hash
+/storage/merchants.json.lock
